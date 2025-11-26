@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}My Todos - TodoApp{% endblock %}
+
+{% block content %}
+<div class="todo-container">
+    <div class="todo-header">
+        <h1>Your Todo List</h1>
+        <a href="{% url 'todo_create' %}" class="btn btn-primary">Add New Todo</a>
+    </div>
+    
+    {% if todos %}
+        <div class="todo-list">
+            {% for todo in todos %}
+                <div class="todo-item {% if todo.completed %}completed{% endif %}">
+                    <div class="todo-content">
+                        <h3>{{ todo.title }}</h3>
+                        {% if todo.description %}
+                            <p>{{ todo.description }}</p>
+                        {% endif %}
+                        <div class="todo-meta">
+                            <span class="created-at">Created: {{ todo.created_at|date:"M d, Y" }}</span>
+                            {% if todo.completed %}
+                                <span class="status completed-status">Completed</span>
+                            {% else %}
+                                <span class="status pending-status">Pending</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="todo-actions">
+                        <a href="{% url 'todo_toggle' todo.pk %}" class="btn btn-toggle">
+                            {% if todo.completed %}
+                                Mark as Incomplete
+                            {% else %}
+                                Mark as Complete
+                            {% endif %}
+                        </a>
+                        <a href="{% url 'todo_update' todo.pk %}" class="btn btn-edit">Edit</a>
+                        <a href="{% url 'todo_delete' todo.pk %}" class="btn btn-delete">Delete</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-todo">
+            <h3>No todos yet!</h3>
+            <p>Start by adding your first todo task.</p>
+            <a href="{% url 'todo_create' %}" class="btn btn-primary">Create Todo</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

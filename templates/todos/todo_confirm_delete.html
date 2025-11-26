@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Todo - TodoApp{% endblock %}
+
+{% block content %}
+<div class="delete-container">
+    <h2>Delete Todo</h2>
+    <p>Are you sure you want to delete "<strong>{{ object.title }}</strong>"?</p>
+    <p>This action cannot be undone.</p>
+    
+    <form method="post" class="delete-form">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'todo_list' %}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
